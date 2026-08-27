@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
 <title>Anbar Dəftəri</title>
 <link rel="icon" href="data:,">
-<script src="https://unpkg.com/react@18/umd/react.production.min.js"><\/script>
-<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"><\/script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"><\/script>
-<script src="https://cdn.tailwindcss.com"><\/script>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
   html, body { margin:0; padding:0; background:#F7F3E9; }
@@ -19,7 +19,7 @@
 </head>
 <body>
 <div id="root"></div>
-<script type="text/babel" data-presets="react">
+<script type="text/plain" id="app-source">
 const { useState, useEffect, useMemo, useCallback, useRef } = React;
 
 // ---------- inline icons (lucide-style, no external icon package needed) ----------
@@ -1212,7 +1212,24 @@ function RecentList({ title, items, accent }) {
 
 ReactDOM.createRoot(document.getElementById("root")).render(<App />);
 
-
+</script>
+<script>
+  (function () {
+    try {
+      var source = document.getElementById("app-source").textContent;
+      var result = Babel.transform(source, {
+        presets: [["react", { runtime: "classic" }]],
+      }).code;
+      (0, eval)(result);
+    } catch (err) {
+      console.error("Tətbiq başlaya bilmədi:", err);
+      document.getElementById("root").innerHTML =
+        '<div style="max-width:480px;margin:60px auto;padding:20px;font-family:sans-serif;color:#A64B2A;background:#FCFAF3;border:1px solid #E4DCC8;border-radius:12px;">' +
+        '<b>Xəta baş verdi.</b><br/>Səhifəni yeniləyin (F5). Problem davam edərsə, brauzer konsolundakı (F12 → Console) qırmızı mətni dəstək üçün paylaşın.<br/><br/>' +
+        '<code style="font-size:11px; word-break:break-all;">' + (err && err.message ? err.message : String(err)) + '</code>' +
+        "</div>";
+    }
+  })();
 </script>
 </body>
 </html>
