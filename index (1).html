@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Anbar Dəftəri</title>
+<link rel="icon" href="data:,">
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"><\/script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"><\/script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"><\/script>
+<script src="https://cdn.tailwindcss.com"><\/script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+  html, body { margin:0; padding:0; background:#F7F3E9; }
+  .font-display { font-family: 'Fraunces', serif; }
+  .font-sans { font-family: 'Inter', sans-serif; }
+  .font-mono { font-family: 'IBM Plex Mono', monospace; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useMemo, useCallback, useRef } = React;
+
+// ---------- inline icons (lucide-style, no external icon package needed) ----------
+function IconBase({ children, size = 20, className = "", strokeWidth = 2 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      {children}
+    </svg>
+  );
+}
+const Package = (p) => (
+  <IconBase {...p}>
+    <path d="M21 8L12 3 3 8v8l9 5 9-5V8z" />
+    <path d="M3 8l9 5 9-5" />
+    <path d="M12 13v8" />
+  </IconBase>
+);
+const ShoppingCart = (p) => (
+  <IconBase {...p}>
+    <circle cx="9" cy="21" r="1" />
+    <circle cx="20" cy="21" r="1" />
+    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+  </IconBase>
+);
+const Warehouse = (p) => (
+  <IconBase {...p}>
+    <path d="M3 21V10l9-6 9 6v11" />
+    <path d="M3 10h18" />
+    <rect x="9" y="14" width="6" height="7" />
+  </IconBase>
+);
+const Wallet = (p) => (
+  <IconBase {...p}>
+    <rect x="2" y="6" width="20" height="14" rx="2" />
+    <path d="M16 12h.01" />
+    <path d="M2 10h20" />
+  </IconBase>
+);
+const LayoutDashboard = (p) => (
+  <IconBase {...p}>
+    <rect x="3" y="3" width="7" height="7" />
+    <rect x="14" y="3" width="7" height="7" />
+    <rect x="14" y="14" width="7" height="7" />
+    <rect x="3" y="14" width="7" height="7" />
+  </IconBase>
+);
+const Plus = (p) => (
+  <IconBase {...p}>
+    <line x1="12" y1="5" x2="12" y2="19" />
+    <line x1="5" y1="12" x2="19" y2="12" />
+  </IconBase>
+);
+const Trash2 = (p) => (
+  <IconBase {...p}>
+    <polyline points="3 6 5 6 21 6" />
+    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+    <path d="M10 11v6" />
+    <path d="M14 11v6" />
+    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+  </IconBase>
+);
+const TrendingUp = (p) => (
+  <IconBase {...p}>
+    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+    <polyline points="17 6 23 6 23 12" />
+  </IconBase>
+);
+const TrendingDown = (p) => (
+  <IconBase {...p}>
+    <polyline points="23 18 13.5 8.5 8.5 13.5 1 6" />
+    <polyline points="17 18 23 18 23 12" />
+  </IconBase>
+);
+const AlertTriangle = (p) => (
+  <IconBase {...p}>
+    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+    <line x1="12" y1="9" x2="12" y2="13" />
+    <line x1="12" y1="17" x2="12.01" y2="17" />
+  </IconBase>
+);
+const X = (p) => (
+  <IconBase {...p}>
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </IconBase>
+);
+const Loader2 = (p) => (
+  <IconBase {...p}>
+    <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+  </IconBase>
+);
+const Printer = (p) => (
+  <IconBase {...p}>
+    <polyline points="6 9 6 2 18 2 18 9" />
+    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+    <rect x="6" y="14" width="12" height="8" />
+  </IconBase>
+);
+const Pencil = (p) => (
+  <IconBase {...p}>
+    <path d="M12 20h9" />
+    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+  </IconBase>
+);
+const Check = (p) => (
+  <IconBase {...p}>
+    <polyline points="20 6 9 17 4 12" />
+  </IconBase>
+);
+
+
+// ---------- backend API helpers (Express + PostgreSQL) ----------
+async function loadAllData() {
+  try {
+    const res = await fetch("/api/data");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return await res.json();
+  } catch (e) {
+    console.error("Yükləmə xətası", e);
+    return { products: [], receipts: [], sales: [], expenses: [] };
+  }
+}
+async function saveResource(resource, value) {
+  try {
+    const res = await fetch(`/api/${resource}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(value),
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+  } catch (e) {
+    console.error("Yaddaş xətası", e);
+  }
+}
+
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+// 12-digit numeric code that looks/scans like a real product barcode
+const genBarcode = () => {
+  const t = Date.now().toString().slice(-8);
+  const r = Math.floor(Math.random() * 9000 + 1000).toString();
+  return (t + r).slice(0, 12);
+};
+const todayISO = () => new Date().toISOString().slice(0, 10);
+const fmt = (n) =>
+  (Math.round((n + Number.EPSILON) * 100) / 100).toLocaleString("az-AZ", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
+const UNITS = ["kg", "ədəd", "litr", "qutu", "paket", "çuval"];
+const EXPENSE_CATS = ["Kirayə", "Elektrik/Su", "Nəqliyyat", "Əmək haqqı", "Təmir", "Digər"];
+
+// ---------- small UI atoms ----------
+function StampBadge({ children, tone = "ink" }) {
+  const tones = {
+    ink: "border-[#1F2421] text-[#1F2421]",
+    green: "border-[#2D4A3E] text-[#2D4A3E]",
+    rust: "border-[#A64B2A] text-[#A64B2A]",
+    gold: "border-[#8A6D1D] text-[#8A6D1D]",
+  };
+  return (
+    <span
+      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-mono uppercase tracking-wide ${tones[tone]}`}
+    >
+      {children}
+    </span>
+  );
+}
+
+function Field({ label, children }) {
+  return (
+    <label className="flex flex-col gap-1">
+      <span className="text-xs font-semibold uppercase tracking-wide text-[#5C5347]">{label}</span>
+      {children}
+    </label>
+  );
+}
+
+const inputCls =
+  "w-full rounded-lg border-2 border-[#E4DCC8] bg-[#FCFAF3] px-3 py-2 text-[#1F2421] outline-none focus:border-[#2D4A3E] transition-colors";
+
+function Ticket({ children, accent = "#2D4A3E" }) {
+  return (
+    <div
+      className="relative rounded-xl bg-[#FCFAF3] border border-[#E4DCC8] shadow-sm px-4 py-3"
+      style={{ borderLeft: `4px solid ${accent}` }}
+    >
+      {children}
+    </div>
+  );
+}
+
+// ---------- barcode rendering (JsBarcode loaded from CDN) ----------
+let jsBarcodeLoadPromise = null;
+function loadJsBarcode() {
+  if (window.JsBarcode) return Promise.resolve();
+  if (jsBarcodeLoadPromise) return jsBarcodeLoadPromise;
+  jsBarcodeLoadPromise = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/JsBarcode/3.11.5/JsBarcode.all.min.js";
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error("Barkod kitabxanası yüklənmədi"));
+    document.head.appendChild(s);
+  });
+  return jsBarcodeLoadPromise;
+}
+
+function useJsBarcodeReady() {
+  const [ready, setReady] = useState(!!window.JsBarcode);
+  useEffect(() => {
+    let mounted = true;
+    loadJsBarcode()
+      .then(() => mounted && setReady(true))
+      .catch(() => mounted && setReady(false));
+    return () => {
+      mounted = false;
+    };
+  }, []);
+  return ready;
+}
+
+function BarcodeSVG({ value, height = 40, width = 1.6, fontSize = 12, displayValue = true }) {
+  const ref = useRef(null);
+  const ready = useJsBarcodeReady();
+  useEffect(() => {
+    if (!ready || !ref.current || !value) return;
+    try {
+      window.JsBarcode(ref.current, value, {
+        format: "CODE128",
+        height,
+        width,
+        fontSize,
+        displayValue,
+        margin: 4,
+      });
+    } catch (e) {
+      // invalid barcode value, ignore
+    }
+  }, [ready, value, height, width, fontSize, displayValue]);
+  if (!ready) {
+    return <div className="text-[10px] text-[#9B8F78] font-mono py-2">Barkod yüklənir...</div>;
+  }
+  return <svg ref={ref} />;
+}
+
+// ---------- label printer modal ----------
+const LABEL_SIZES = {
+  roll58: { label: "58mm rulon (1 sütun)", page: "@page{size:58mm auto;margin:0;}", cols: 1, wmm: 58, hmm: 30 },
+  small: { label: "40×30mm etiket", page: "@page{size:40mm 30mm;margin:0;}", cols: 1, wmm: 40, hmm: 30 },
+  a4: { label: "A4 vərəq (çoxlu etiket)", page: "@page{size:A4;margin:10mm;}", cols: 3, wmm: 60, hmm: 35 },
+};
+
+function LabelPrinterModal({ products, initialSelected, onClose }) {
+  const [selected, setSelected] = useState(() => new Set(initialSelected));
+  const [counts, setCounts] = useState(() => {
+    const c = {};
+    initialSelected.forEach((id) => (c[id] = 1));
+    return c;
+  });
+  const [sizeKey, setSizeKey] = useState("small");
+  const size = LABEL_SIZES[sizeKey];
+
+  const toggle = (id) => {
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else {
+        next.add(id);
+        setCounts((c) => ({ ...c, [id]: c[id] || 1 }));
+      }
+      return next;
+    });
+  };
+
+  const labels = [];
+  products
+    .filter((p) => selected.has(p.id))
+    .forEach((p) => {
+      const n = Math.max(1, parseInt(counts[p.id]) || 1);
+      for (let i = 0; i < n; i++) labels.push(p);
+    });
+
+  const doPrint = () => window.print();
+
+  return (
+    <div className="fixed inset-0 z-40 bg-black/40 flex items-end sm:items-center justify-center">
+      <style>{`
+        @media print {
+          body * { visibility: hidden; }
+          #label-print-area, #label-print-area * { visibility: visible; }
+          #label-print-area { position: absolute !important; top: 0 !important; left: 0 !important; width: 100%; }
+          ${size.page}
+        }
+      `}</style>
+
+      <div className="bg-[#FCFAF3] w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl max-h-[90vh] overflow-y-auto">
+        <div className="sticky top-0 bg-[#2D4A3E] text-[#F7F3E9] px-4 py-3 flex items-center justify-between">
+          <h3 className="font-display text-lg">Barkod Etiketləri</h3>
+          <button onClick={onClose} className="p-1">
+            <X size={20} />
+          </button>
+        </div>
+
+        <div className="p-4 flex flex-col gap-4">
+          <Field label="Etiket ölçüsü / printer növü">
+            <select className={inputCls} value={sizeKey} onChange={(e) => setSizeKey(e.target.value)}>
+              {Object.entries(LABEL_SIZES).map(([k, v]) => (
+                <option key={k} value={k}>
+                  {v.label}
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <div className="flex flex-col gap-2 max-h-56 overflow-y-auto border border-[#E4DCC8] rounded-lg p-2">
+            {products.map((p) => (
+              <div key={p.id} className="flex items-center gap-2 py-1">
+                <input type="checkbox" checked={selected.has(p.id)} onChange={() => toggle(p.id)} className="w-4 h-4 accent-[#2D4A3E]" />
+                <span className="flex-1 text-sm">{p.name}</span>
+                {selected.has(p.id) && (
+                  <input
+                    type="number"
+                    min={1}
+                    className="w-16 rounded-md border border-[#E4DCC8] px-2 py-1 text-sm font-mono"
+                    value={counts[p.id] || 1}
+                    onChange={(e) => setCounts((c) => ({ ...c, [p.id]: e.target.value }))}
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+
+          <button
+            onClick={doPrint}
+            disabled={labels.length === 0}
+            className="flex items-center justify-center gap-2 rounded-lg bg-[#C9A227] text-[#1F2421] font-bold py-3 disabled:opacity-40"
+          >
+            <Printer size={18} /> Çap et ({labels.length} etiket)
+          </button>
+          <p className="text-xs text-[#8A7C5C] -mt-2">
+            "Çap et" düyməsinə basdıqda brauzerin çap pəncərəsi açılacaq — orada printer siyahısından termal
+            printerinizi seçin. Printer kompüterdə quraşdırılmış (drayveri yüklənmiş) olmalıdır.
+          </p>
+        </div>
+      </div>
+
+      {/* actual printable content: kept off-screen normally, revealed only during print via the style block above */}
+      <div id="label-print-area" style={{ position: "fixed", left: "-9999px", top: 0 }}>
+        <div
+          className="grid"
+          style={{
+            gridTemplateColumns: `repeat(${size.cols}, ${size.wmm}mm)`,
+          }}
+        >
+          {labels.map((p, i) => (
+            <div
+              key={p.id + i}
+              style={{ width: `${size.wmm}mm`, height: `${size.hmm}mm` }}
+              className="flex flex-col items-center justify-center overflow-hidden px-1"
+            >
+              <p className="text-[9px] font-sans font-semibold text-center leading-tight truncate w-full">{p.name}</p>
+              <BarcodeSVG value={p.barcode || ""} height={28} width={1.4} fontSize={9} />
+              <p className="text-[9px] font-mono">{fmt(p.sellPrice)} ₼</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ---------- main app ----------
+function App() {
+  const [tab, setTab] = useState("dashboard");
+  const [loading, setLoading] = useState(true);
+  const [products, setProducts] = useState([]);
+  const [receipts, setReceipts] = useState([]);
+  const [sales, setSales] = useState([]);
+  const [expenses, setExpenses] = useState([]);
+  const [toast, setToast] = useState(null);
+  const [labelPrinterIds, setLabelPrinterIds] = useState(null); // array of product ids, or null when closed
+
+  useEffect(() => {
+    (async () => {
+      const data = await loadAllData();
+      setProducts(data.products || []);
+      setReceipts(data.receipts || []);
+      setSales(data.sales || []);
+      setExpenses(data.expenses || []);
+      setLoading(false);
+    })();
+  }, []);
+
+  const notify = useCallback((msg, tone = "green") => {
+    setToast({ msg, tone });
+    setTimeout(() => setToast(null), 2400);
+  }, []);
+
+  const persist = {
+    products: (v) => {
+      setProducts(v);
+      saveResource("products", v);
+    },
+    receipts: (v) => {
+      setReceipts(v);
+      saveResource("receipts", v);
+    },
+    sales: (v) => {
+      setSales(v);
+      saveResource("sales", v);
+    },
+    expenses: (v) => {
+      setExpenses(v);
+      saveResource("expenses", v);
+    },
+  };
+
+  // ---- derived stock (qty + weighted avg cost) ----
+  const stockMap = useMemo(() => {
+    const m = {};
+    for (const p of products) m[p.id] = { qty: 0, avgCost: p.avgCost || 0 };
+    for (const r of receipts) {
+      const s = m[r.productId];
+      if (!s) continue;
+      const prevValue = s.qty * s.avgCost;
+      const newQty = s.qty + r.qty;
+      s.avgCost = newQty > 0 ? (prevValue + r.qty * r.costPrice) / newQty : s.avgCost;
+      s.qty = newQty;
+    }
+    for (const s2 of sales) {
+      const s = m[s2.productId];
+      if (!s) continue;
+      s.qty -= s2.qty;
+    }
+    return m;
+  }, [products, receipts, sales]);
+
+  // ---- finance totals (all time + this month) ----
+  const finance = useMemo(() => {
+    const monthKey = todayISO().slice(0, 7);
+    const calc = (filterFn) => {
+      const totalPurchases = receipts.filter(filterFn).reduce((a, r) => a + r.qty * r.costPrice, 0);
+      const totalSalesRevenue = sales.filter(filterFn).reduce((a, s) => a + s.qty * s.sellPrice, 0);
+      const cogs = sales.filter(filterFn).reduce((a, s) => a + s.qty * (s.costAtSale ?? 0), 0);
+      const totalExpenses = expenses.filter(filterFn).reduce((a, e) => a + e.amount, 0);
+      const grossProfit = totalSalesRevenue - cogs;
+      const netProfit = grossProfit - totalExpenses;
+      return { totalPurchases, totalSalesRevenue, cogs, totalExpenses, grossProfit, netProfit };
+    };
+    return {
+      all: calc(() => true),
+      month: calc((x) => x.date.slice(0, 7) === monthKey),
+    };
+  }, [receipts, sales, expenses]);
+
+  const lowStock = products.filter((p) => (stockMap[p.id]?.qty ?? 0) <= (p.minStock ?? 0) + 0.001);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#F7F3E9]">
+        <Loader2 className="animate-spin text-[#2D4A3E]" size={28} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[#F7F3E9] text-[#1F2421] font-sans pb-24">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+        .font-display { font-family: 'Fraunces', serif; }
+        .font-sans { font-family: 'Inter', sans-serif; }
+        .font-mono { font-family: 'IBM Plex Mono', monospace; }
+      `}</style>
+
+      <header className="sticky top-0 z-20 bg-[#2D4A3E] text-[#F7F3E9] px-4 pt-5 pb-4 shadow-md">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="font-display text-2xl leading-none">Anbar Dəftəri</h1>
+            <p className="text-[11px] font-mono uppercase tracking-widest text-[#C9A227] mt-1">
+              kənd mağazası · anbar &amp; satış
+            </p>
+          </div>
+          <div className="rounded-full border border-[#C9A227]/60 px-3 py-1 text-[10px] font-mono uppercase tracking-widest text-[#C9A227]">
+            {new Date().toLocaleDateString("az-AZ")}
+          </div>
+        </div>
+      </header>
+
+      <main className="px-4 pt-4 max-w-2xl mx-auto">
+        {tab === "dashboard" && (
+          <Dashboard
+            products={products}
+            stockMap={stockMap}
+            sales={sales}
+            finance={finance}
+            lowStock={lowStock}
+          />
+        )}
+        {tab === "receive" && (
+          <ReceiveTab
+            products={products}
+            setProducts={persist.products}
+            receipts={receipts}
+            setReceipts={persist.receipts}
+            notify={notify}
+          />
+        )}
+        {tab === "sell" && (
+          <SellTab
+            products={products}
+            stockMap={stockMap}
+            sales={sales}
+            setSales={persist.sales}
+            notify={notify}
+          />
+        )}
+        {tab === "stock" && (
+          <StockTab
+            products={products}
+            stockMap={stockMap}
+            setProducts={persist.products}
+            notify={notify}
+            onPrintLabels={setLabelPrinterIds}
+          />
+        )}
+        {tab === "finance" && (
+          <FinanceTab finance={finance} expenses={expenses} setExpenses={persist.expenses} notify={notify} />
+        )}
+      </main>
+
+      {labelPrinterIds && (
+        <LabelPrinterModal
+          products={products}
+          initialSelected={labelPrinterIds}
+          onClose={() => setLabelPrinterIds(null)}
+        />
+      )}
+
+      {toast && (
+        <div
+          className={`fixed bottom-24 left-1/2 -translate-x-1/2 z-30 rounded-full px-4 py-2 text-sm font-medium shadow-lg text-[#F7F3E9] ${
+            toast.tone === "rust" ? "bg-[#A64B2A]" : "bg-[#2D4A3E]"
+          }`}
+        >
+          {toast.msg}
+        </div>
+      )}
+
+      <nav className="fixed bottom-0 left-0 right-0 z-20 bg-[#FCFAF3] border-t border-[#E4DCC8] flex justify-around px-1 py-2 max-w-2xl mx-auto">
+        {[
+          { id: "dashboard", label: "Ana", icon: LayoutDashboard },
+          { id: "receive", label: "Qəbul", icon: Warehouse },
+          { id: "sell", label: "Satış", icon: ShoppingCart },
+          { id: "stock", label: "Stok", icon: Package },
+          { id: "finance", label: "Maliyyə", icon: Wallet },
+        ].map(({ id, label, icon: Icon }) => (
+          <button
+            key={id}
+            onClick={() => setTab(id)}
+            className={`flex flex-col items-center gap-0.5 px-3 py-1 rounded-lg transition-colors ${
+              tab === id ? "text-[#2D4A3E]" : "text-[#9B8F78]"
+            }`}
+          >
+            <Icon size={20} strokeWidth={tab === id ? 2.5 : 2} />
+            <span className={`text-[10px] font-semibold ${tab === id ? "" : "font-medium"}`}>{label}</span>
+            {tab === id && <span className="w-1 h-1 rounded-full bg-[#C9A227] mt-0.5" />}
+          </button>
+        ))}
+      </nav>
+    </div>
+  );
+}
+
+// ---------- DASHBOARD ----------
+function Dashboard({ products, stockMap, sales, finance, lowStock }) {
+  const today = todayISO();
+  const todaySales = sales.filter((s) => s.date === today);
+  const todayRevenue = todaySales.reduce((a, s) => a + s.qty * s.sellPrice, 0);
+  const stockValue = products.reduce((a, p) => a + (stockMap[p.id]?.qty ?? 0) * (stockMap[p.id]?.avgCost ?? 0), 0);
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="grid grid-cols-2 gap-3">
+        <Ticket accent="#C9A227">
+          <p className="text-[11px] font-mono uppercase text-[#8A7C5C]">Bugünkü satış</p>
+          <p className="font-display text-2xl mt-1">{fmt(todayRevenue)} ₼</p>
+          <p className="text-xs text-[#5C5347] mt-0.5">{todaySales.length} əməliyyat</p>
+        </Ticket>
+        <Ticket accent="#2D4A3E">
+          <p className="text-[11px] font-mono uppercase text-[#8A7C5C]">Stok dəyəri</p>
+          <p className="font-display text-2xl mt-1">{fmt(stockValue)} ₼</p>
+          <p className="text-xs text-[#5C5347] mt-0.5">{products.length} məhsul</p>
+        </Ticket>
+      </div>
+
+      <Ticket accent={finance.month.netProfit >= 0 ? "#2D4A3E" : "#A64B2A"}>
+        <div className="flex items-center justify-between">
+          <p className="text-[11px] font-mono uppercase text-[#8A7C5C]">Bu ayın xalis mənfəəti</p>
+          {finance.month.netProfit >= 0 ? (
+            <TrendingUp size={16} className="text-[#2D4A3E]" />
+          ) : (
+            <TrendingDown size={16} className="text-[#A64B2A]" />
+          )}
+        </div>
+        <p className="font-display text-3xl mt-1">{fmt(finance.month.netProfit)} ₼</p>
+        <div className="flex gap-4 mt-2 text-xs font-mono text-[#5C5347]">
+          <span>Satış: {fmt(finance.month.totalSalesRevenue)} ₼</span>
+          <span>Xərc: {fmt(finance.month.totalExpenses)} ₼</span>
+        </div>
+      </Ticket>
+
+      {lowStock.length > 0 && (
+        <div className="rounded-xl border border-[#A64B2A]/40 bg-[#A64B2A]/5 px-4 py-3">
+          <div className="flex items-center gap-2 text-[#A64B2A] font-semibold text-sm mb-2">
+            <AlertTriangle size={16} /> Stok azalıb ({lowStock.length})
+          </div>
+          <div className="flex flex-col gap-1">
+            {lowStock.slice(0, 5).map((p) => (
+              <div key={p.id} className="flex justify-between text-sm">
+                <span>{p.name}</span>
+                <span className="font-mono text-[#A64B2A]">
+                  {fmt(stockMap[p.id]?.qty ?? 0)} {p.unit}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {products.length === 0 && (
+        <EmptyState text="Hələ məhsul yoxdur. 'Qəbul' bölməsindən ilk malı anbara daxil edin." />
+      )}
+    </div>
+  );
+}
+
+function EmptyState({ text }) {
+  return (
+    <div className="text-center py-10 px-6 rounded-xl border border-dashed border-[#D8CDB2] text-[#8A7C5C] text-sm">
+      {text}
+    </div>
+  );
+}
+
+// ---------- RECEIVE (mal qəbulu) ----------
+function ReceiveTab({ products, setProducts, receipts, setReceipts, notify }) {
+  const [mode, setMode] = useState(products.length ? "existing" : "new");
+  const [productId, setProductId] = useState(products[0]?.id || "");
+  const [newName, setNewName] = useState("");
+  const [newUnit, setNewUnit] = useState("kg");
+  const [newSellPrice, setNewSellPrice] = useState("");
+  const [minStock, setMinStock] = useState("");
+  const [newBarcode, setNewBarcode] = useState(genBarcode());
+  const [qty, setQty] = useState("");
+  const [costPrice, setCostPrice] = useState("");
+  const [supplier, setSupplier] = useState("");
+  const [date, setDate] = useState(todayISO());
+
+  const submit = () => {
+    const q = parseFloat(qty);
+    const c = parseFloat(costPrice);
+    if (!q || q <= 0 || isNaN(c) || c < 0) return notify("Miqdar və qiyməti düzgün daxil edin", "rust");
+
+    let pid = productId;
+    let updatedProducts = products;
+    if (mode === "new") {
+      if (!newName.trim()) return notify("Məhsul adını yazın", "rust");
+      const sp = parseFloat(newSellPrice) || c * 1.2;
+      const newProduct = {
+        id: uid(),
+        name: newName.trim(),
+        unit: newUnit,
+        sellPrice: sp,
+        minStock: parseFloat(minStock) || 0,
+        avgCost: c,
+        barcode: newBarcode.trim() || genBarcode(),
+      };
+      updatedProducts = [...products, newProduct];
+      pid = newProduct.id;
+      setProducts(updatedProducts);
+    }
+    if (!pid) return notify("Məhsul seçin", "rust");
+
+    const receipt = { id: uid(), productId: pid, qty: q, costPrice: c, supplier: supplier.trim(), date };
+    setReceipts([receipt, ...receipts]);
+    notify("Mal anbara qəbul edildi ✓");
+    setQty("");
+    setCostPrice("");
+    setSupplier("");
+    if (mode === "new") {
+      setNewName("");
+      setNewSellPrice("");
+      setMinStock("");
+      setNewBarcode(genBarcode());
+      setMode("existing");
+      setProductId(pid);
+    }
+  };
+
+  return (
+    <div className="flex flex-col gap-4">
+      <h2 className="font-display text-xl">Mal Qəbulu</h2>
+
+      <div className="flex gap-2">
+        <button
+          onClick={() => setMode("existing")}
+          disabled={!products.length}
+          className={`flex-1 rounded-lg py-2 text-sm font-semibold border-2 transition-colors disabled:opacity-40 ${
+            mode === "existing" ? "bg-[#2D4A3E] text-[#F7F3E9] border-[#2D4A3E]" : "border-[#E4DCC8] text-[#5C5347]"
+          }`}
+        >
+          Mövcud məhsul
+        </button>
+        <button
+          onClick={() => setMode("new")}
+          className={`flex-1 rounded-lg py-2 text-sm font-semibold border-2 transition-colors ${
+            mode === "new" ? "bg-[#2D4A3E] text-[#F7F3E9] border-[#2D4A3E]" : "border-[#E4DCC8] text-[#5C5347]"
+          }`}
+        >
+          Yeni məhsul
+        </button>
+      </div>
+
+      {mode === "existing" ? (
+        <Field label="Məhsul">
+          <select className={inputCls} value={productId} onChange={(e) => setProductId(e.target.value)}>
+            {products.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name} ({p.unit})
+              </option>
+            ))}
+          </select>
+        </Field>
+      ) : (
+        <div className="grid grid-cols-2 gap-3">
+          <div className="col-span-2">
+            <Field label="Məhsulun adı">
+              <input className={inputCls} value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="məs. Kartof" />
+            </Field>
+          </div>
+          <Field label="Ölçü vahidi">
+            <select className={inputCls} value={newUnit} onChange={(e) => setNewUnit(e.target.value)}>
+              {UNITS.map((u) => (
+                <option key={u} value={u}>
+                  {u}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label="Satış qiyməti (₼)">
+            <input className={inputCls} type="number" inputMode="decimal" value={newSellPrice} onChange={(e) => setNewSellPrice(e.target.value)} placeholder="boş buraxsanız avtomatik" />
+          </Field>
+          <div className="col-span-2">
+            <Field label="Minimum stok həddi (xəbərdarlıq üçün)">
+              <input className={inputCls} type="number" inputMode="decimal" value={minStock} onChange={(e) => setMinStock(e.target.value)} placeholder="0" />
+            </Field>
+          </div>
+          <div className="col-span-2">
+            <Field label="Barkod (avtomatik yaradılıb, istəsəniz dəyişin)">
+              <div className="flex gap-2">
+                <input className={inputCls} value={newBarcode} onChange={(e) => setNewBarcode(e.target.value.replace(/\D/g, ""))} inputMode="numeric" />
+                <button
+                  type="button"
+                  onClick={() => setNewBarcode(genBarcode())}
+                  className="shrink-0 rounded-lg border-2 border-[#E4DCC8] px-3 text-xs font-semibold text-[#5C5347]"
+                >
+                  Yenilə
+                </button>
+              </div>
+            </Field>
+          </div>
+        </div>
+      )}
+
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="Miqdar">
+          <input className={inputCls} type="number" inputMode="decimal" value={qty} onChange={(e) => setQty(e.target.value)} />
+        </Field>
+        <Field label="Alış qiyməti (vahid, ₼)">
+          <input className={inputCls} type="number" inputMode="decimal" value={costPrice} onChange={(e) => setCostPrice(e.target.value)} />
+        </Field>
+        <Field label="Təchizatçı (könüllü)">
+          <input className={inputCls} value={supplier} onChange={(e) => setSupplier(e.target.value)} />
+        </Field>
+        <Field label="Tarix">
+          <input className={inputCls} type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+        </Field>
+      </div>
+
+      <button
+        onClick={submit}
+        className="mt-1 flex items-center justify-center gap-2 rounded-lg bg-[#C9A227] text-[#1F2421] font-bold py-3 hover:brightness-105 active:scale-[0.99] transition-transform"
+      >
+        <Plus size={18} /> Anbara daxil et
+      </button>
+
+      <RecentList
+        title="Son qəbullar"
+        items={receipts.slice(0, 8).map((r) => ({
+          id: r.id,
+          left: products.find((p) => p.id === r.productId)?.name || "?",
+          mid: `${fmt(r.qty)} × ${fmt(r.costPrice)} ₼`,
+          right: fmt(r.qty * r.costPrice) + " ₼",
+          date: r.date,
+        }))}
+        accent="#2D4A3E"
+      />
+    </div>
+  );
+}
+
+// ---------- SELL ----------
+function SellTab({ products, stockMap, sales, setSales, notify }) {
+  const sellable = products.filter((p) => (stockMap[p.id]?.qty ?? 0) > 0);
+  const [productId, setProductId] = useState(sellable[0]?.id || "");
+  const [qty, setQty] = useState("");
+  const [sellPrice, setSellPrice] = useState("");
+  const [date, setDate] = useState(todayISO());
+
+  useEffect(() => {
+    if (!productId && sellable.length) setProductId(sellable[0].id);
+    const p = products.find((x) => x.id === productId);
+    if (p && !sellPrice) setSellPrice(String(p.sellPrice ?? ""));
+    // eslint-disable-next-line
+  }, [productId, products]);
+
+  const selected = products.find((p) => p.id === productId);
+  const available = selected ? stockMap[selected.id]?.qty ?? 0 : 0;
+
+  const submit = () => {
+    const q = parseFloat(qty);
+    const sp = parseFloat(sellPrice);
+    if (!selected) return notify("Məhsul seçin", "rust");
+    if (!q || q <= 0) return notify("Miqdarı düzgün daxil edin", "rust");
+    if (q > available) return notify(`Stokda cəmi ${fmt(available)} ${selected.unit} var`, "rust");
+    if (isNaN(sp) || sp < 0) return notify("Satış qiymətini daxil edin", "rust");
+
+    const costAtSale = stockMap[selected.id]?.avgCost ?? 0;
+    const sale = { id: uid(), productId: selected.id, qty: q, sellPrice: sp, costAtSale, date };
+    setSales([sale, ...sales]);
+    notify("Satış qeydə alındı ✓");
+    setQty("");
+  };
+
+  return (
+    <div className="flex flex-col gap-4">
+      <h2 className="font-display text-xl">Satış</h2>
+
+      {sellable.length === 0 ? (
+        <EmptyState text="Satış üçün stokda məhsul yoxdur. Əvvəlcə 'Qəbul' bölməsindən mal daxil edin." />
+      ) : (
+        <>
+          <Field label="Məhsul">
+            <select className={inputCls} value={productId} onChange={(e) => { setProductId(e.target.value); setSellPrice(""); }}>
+              {sellable.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name} — stokda {fmt(stockMap[p.id]?.qty ?? 0)} {p.unit}
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <div className="grid grid-cols-2 gap-3">
+            <Field label={`Miqdar (${selected?.unit || ""})`}>
+              <input className={inputCls} type="number" inputMode="decimal" value={qty} onChange={(e) => setQty(e.target.value)} />
+            </Field>
+            <Field label="Satış qiyməti (vahid, ₼)">
+              <input className={inputCls} type="number" inputMode="decimal" value={sellPrice} onChange={(e) => setSellPrice(e.target.value)} />
+            </Field>
+            <div className="col-span-2">
+              <Field label="Tarix">
+                <input className={inputCls} type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+              </Field>
+            </div>
+          </div>
+
+          {qty && sellPrice && (
+            <Ticket accent="#C9A227">
+              <p className="text-sm text-[#5C5347]">Cəmi məbləğ</p>
+              <p className="font-display text-2xl">{fmt((parseFloat(qty) || 0) * (parseFloat(sellPrice) || 0))} ₼</p>
+            </Ticket>
+          )}
+
+          <button
+            onClick={submit}
+            className="flex items-center justify-center gap-2 rounded-lg bg-[#2D4A3E] text-[#F7F3E9] font-bold py-3 hover:brightness-110 active:scale-[0.99] transition-transform"
+          >
+            <ShoppingCart size={18} /> Satışı qeydə al
+          </button>
+        </>
+      )}
+
+      <RecentList
+        title="Son satışlar"
+        items={sales.slice(0, 8).map((s) => ({
+          id: s.id,
+          left: products.find((p) => p.id === s.productId)?.name || "?",
+          mid: `${fmt(s.qty)} × ${fmt(s.sellPrice)} ₼`,
+          right: fmt(s.qty * s.sellPrice) + " ₼",
+          date: s.date,
+        }))}
+        accent="#C9A227"
+      />
+    </div>
+  );
+}
+
+// ---------- STOCK ----------
+function StockTab({ products, stockMap, setProducts, notify, onPrintLabels }) {
+  const [q, setQ] = useState("");
+  const [editingBarcodeId, setEditingBarcodeId] = useState(null);
+  const [barcodeDraft, setBarcodeDraft] = useState("");
+  const [selected, setSelected] = useState(() => new Set());
+  const filtered = products.filter((p) => p.name.toLowerCase().includes(q.toLowerCase()));
+
+  const removeProduct = (id) => {
+    setProducts(products.filter((p) => p.id !== id));
+    notify("Məhsul silindi", "rust");
+  };
+
+  const startEditBarcode = (p) => {
+    setEditingBarcodeId(p.id);
+    setBarcodeDraft(p.barcode || genBarcode());
+  };
+
+  const saveBarcode = (id) => {
+    setProducts(products.map((p) => (p.id === id ? { ...p, barcode: barcodeDraft.trim() } : p)));
+    setEditingBarcodeId(null);
+    notify("Barkod yeniləndi ✓");
+  };
+
+  const toggleSelect = (id) => {
+    setSelected((prev) => {
+      const next = new Set(prev);
+      next.has(id) ? next.delete(id) : next.add(id);
+      return next;
+    });
+  };
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center justify-between">
+        <h2 className="font-display text-xl">Stok Vəziyyəti</h2>
+        {products.length > 0 && (
+          <button
+            onClick={() => onPrintLabels(selected.size ? Array.from(selected) : products.map((p) => p.id))}
+            className="flex items-center gap-1 text-sm font-semibold text-[#2D4A3E]"
+          >
+            <Printer size={16} />
+            {selected.size ? `Etiket çap (${selected.size})` : "Hamısını çap et"}
+          </button>
+        )}
+      </div>
+      <input
+        className={inputCls}
+        placeholder="Məhsul axtar..."
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+      />
+      {filtered.length === 0 ? (
+        <EmptyState text="Məhsul tapılmadı." />
+      ) : (
+        <div className="flex flex-col gap-2">
+          {filtered.map((p) => {
+            const s = stockMap[p.id] || { qty: 0, avgCost: 0 };
+            const low = s.qty <= (p.minStock ?? 0) + 0.001;
+            const editing = editingBarcodeId === p.id;
+            return (
+              <Ticket key={p.id} accent={low ? "#A64B2A" : "#2D4A3E"}>
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-start gap-2">
+                    <input
+                      type="checkbox"
+                      checked={selected.has(p.id)}
+                      onChange={() => toggleSelect(p.id)}
+                      className="w-4 h-4 mt-1 accent-[#2D4A3E]"
+                    />
+                    <div>
+                      <p className="font-semibold">{p.name}</p>
+                      <div className="flex gap-2 mt-1 flex-wrap">
+                        <StampBadge tone={low ? "rust" : "green"}>
+                          {fmt(s.qty)} {p.unit}
+                        </StampBadge>
+                        <StampBadge tone="gold">alış ~{fmt(s.avgCost)} ₼</StampBadge>
+                        <StampBadge tone="ink">satış {fmt(p.sellPrice)} ₼</StampBadge>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <button onClick={() => onPrintLabels([p.id])} className="text-[#9B8F78] hover:text-[#2D4A3E] p-1">
+                      <Printer size={16} />
+                    </button>
+                    <button onClick={() => removeProduct(p.id)} className="text-[#9B8F78] hover:text-[#A64B2A] p-1">
+                      <Trash2 size={16} />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 mt-2">
+                  {editing ? (
+                    <>
+                      <input
+                        autoFocus
+                        className="flex-1 rounded-md border border-[#E4DCC8] px-2 py-1 text-xs font-mono"
+                        value={barcodeDraft}
+                        onChange={(e) => setBarcodeDraft(e.target.value.replace(/\D/g, ""))}
+                      />
+                      <button onClick={() => saveBarcode(p.id)} className="text-[#2D4A3E] p-1">
+                        <Check size={16} />
+                      </button>
+                    </>
+                  ) : (
+                    <button
+                      onClick={() => startEditBarcode(p)}
+                      className="flex items-center gap-1 text-xs font-mono text-[#8A7C5C]"
+                    >
+                      barkod: {p.barcode || "yoxdur"} <Pencil size={11} />
+                    </button>
+                  )}
+                </div>
+
+                <p className="font-mono text-xs text-[#8A7C5C] mt-1">Dəyər: {fmt(s.qty * s.avgCost)} ₼</p>
+              </Ticket>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ---------- FINANCE ----------
+function FinanceTab({ finance, expenses, setExpenses, notify }) {
+  const [range, setRange] = useState("month");
+  const f = finance[range];
+  const [showForm, setShowForm] = useState(false);
+  const [cat, setCat] = useState(EXPENSE_CATS[0]);
+  const [desc, setDesc] = useState("");
+  const [amount, setAmount] = useState("");
+  const [date, setDate] = useState(todayISO());
+
+  const addExpense = () => {
+    const a = parseFloat(amount);
+    if (!a || a <= 0) return notify("Məbləği düzgün daxil edin", "rust");
+    setExpenses([{ id: uid(), category: cat, description: desc.trim(), amount: a, date }, ...expenses]);
+    notify("Xərc əlavə edildi ✓");
+    setAmount("");
+    setDesc("");
+    setShowForm(false);
+  };
+
+  const removeExpense = (id) => setExpenses(expenses.filter((e) => e.id !== id));
+
+  return (
+    <div className="flex flex-col gap-4">
+      <h2 className="font-display text-xl">Maliyyə Hesabatı</h2>
+
+      <div className="flex gap-2">
+        {[
+          ["month", "Bu ay"],
+          ["all", "Bütün dövr"],
+        ].map(([id, label]) => (
+          <button
+            key={id}
+            onClick={() => setRange(id)}
+            className={`flex-1 rounded-lg py-2 text-sm font-semibold border-2 transition-colors ${
+              range === id ? "bg-[#2D4A3E] text-[#F7F3E9] border-[#2D4A3E]" : "border-[#E4DCC8] text-[#5C5347]"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        <MiniStat label="Satış gəliri" value={f.totalSalesRevenue} accent="#2D4A3E" />
+        <MiniStat label="Alış xərci (COGS)" value={f.cogs} accent="#8A6D1D" />
+        <MiniStat label="Ümumi mal alışı" value={f.totalPurchases} accent="#5C5347" />
+        <MiniStat label="Digər xərclər" value={f.totalExpenses} accent="#A64B2A" />
+      </div>
+
+      <Ticket accent="#C9A227">
+        <p className="text-[11px] font-mono uppercase text-[#8A7C5C]">Ümumi mənfəət (satış − maya dəyəri)</p>
+        <p className="font-display text-2xl mt-1">{fmt(f.grossProfit)} ₼</p>
+      </Ticket>
+      <Ticket accent={f.netProfit >= 0 ? "#2D4A3E" : "#A64B2A"}>
+        <p className="text-[11px] font-mono uppercase text-[#8A7C5C]">Xalis mənfəət (digər xərclər çıxılmaqla)</p>
+        <p className="font-display text-3xl mt-1">{fmt(f.netProfit)} ₼</p>
+      </Ticket>
+
+      <div className="flex items-center justify-between mt-2">
+        <h3 className="font-display text-lg">Digər xərclər</h3>
+        <button
+          onClick={() => setShowForm((v) => !v)}
+          className="flex items-center gap-1 text-sm font-semibold text-[#2D4A3E]"
+        >
+          {showForm ? <X size={16} /> : <Plus size={16} />} {showForm ? "Bağla" : "Xərc əlavə et"}
+        </button>
+      </div>
+
+      {showForm && (
+        <div className="flex flex-col gap-3 rounded-xl border border-[#E4DCC8] bg-[#FCFAF3] p-4">
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Kateqoriya">
+              <select className={inputCls} value={cat} onChange={(e) => setCat(e.target.value)}>
+                {EXPENSE_CATS.map((c) => (
+                  <option key={c}>{c}</option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Tarix">
+              <input className={inputCls} type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+            </Field>
+          </div>
+          <Field label="Təsvir (könüllü)">
+            <input className={inputCls} value={desc} onChange={(e) => setDesc(e.target.value)} />
+          </Field>
+          <Field label="Məbləğ (₼)">
+            <input className={inputCls} type="number" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} />
+          </Field>
+          <button onClick={addExpense} className="rounded-lg bg-[#A64B2A] text-[#F7F3E9] font-bold py-2.5">
+            Əlavə et
+          </button>
+        </div>
+      )}
+
+      <div className="flex flex-col gap-2">
+        {expenses.slice(0, 10).map((e) => (
+          <div key={e.id} className="flex items-center justify-between rounded-lg border border-[#E4DCC8] bg-[#FCFAF3] px-3 py-2">
+            <div>
+              <p className="text-sm font-semibold">{e.category}</p>
+              <p className="text-xs text-[#8A7C5C]">{e.description || "—"} · {e.date}</p>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-sm text-[#A64B2A]">{fmt(e.amount)} ₼</span>
+              <button onClick={() => removeExpense(e.id)} className="text-[#9B8F78] hover:text-[#A64B2A]">
+                <Trash2 size={14} />
+              </button>
+            </div>
+          </div>
+        ))}
+        {expenses.length === 0 && <EmptyState text="Hələ xərc qeydə alınmayıb." />}
+      </div>
+    </div>
+  );
+}
+
+function MiniStat({ label, value, accent }) {
+  return (
+    <div className="rounded-xl bg-[#FCFAF3] border border-[#E4DCC8] px-3 py-2" style={{ borderLeft: `4px solid ${accent}` }}>
+      <p className="text-[10px] font-mono uppercase text-[#8A7C5C]">{label}</p>
+      <p className="font-mono text-lg font-semibold mt-0.5">{fmt(value)} ₼</p>
+    </div>
+  );
+}
+
+function RecentList({ title, items, accent }) {
+  if (!items.length) return null;
+  return (
+    <div className="mt-2">
+      <h3 className="font-display text-lg mb-2">{title}</h3>
+      <div className="flex flex-col gap-2">
+        {items.map((it) => (
+          <div
+            key={it.id}
+            className="flex items-center justify-between rounded-lg bg-[#FCFAF3] border border-[#E4DCC8] px-3 py-2"
+            style={{ borderLeft: `3px solid ${accent}` }}
+          >
+            <div>
+              <p className="text-sm font-semibold">{it.left}</p>
+              <p className="text-xs font-mono text-[#8A7C5C]">{it.mid} · {it.date}</p>
+            </div>
+            <span className="font-mono text-sm">{it.right}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+
+</script>
+</body>
+</html>
